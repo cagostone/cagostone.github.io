@@ -324,10 +324,10 @@ button{font:inherit;cursor:pointer;color:inherit}
         我提供免費的「3D 空間圖」與「工程預算表」，讓你不再憑空想像，精準掌握每一分錢！
       </p>
       
-      <!-- 🟢 超大主 CTA 按鈕 (直接跳轉 Google 表單) -->
+      <!-- 🟢 超大主 CTA 按鈕 (已改為跳轉 LINE) -->
       <div class="hero-actions">
-        <button class="btn-huge-cta" type="button" onclick="goToGoogleForm('hero-direct')">
-          🚀 免費領取 3D 圖 + 預算表
+        <button class="btn-huge-cta" type="button" onclick="goToLINE('hero-direct')">
+          🚀 加入 LINE 領取 3D 圖 + 預算表
         </button>
         <a href="#projects" style="color:var(--muted); font-size:0.95rem; text-decoration:underline; text-underline-offset:4px;">↓ 或先看看我的作品案例</a>
       </div>
@@ -352,7 +352,7 @@ button{font:inherit;cursor:pointer;color:inherit}
         <h2>免費取得你的<em>專屬雙重提案</em></h2>
         <p>
           不用再花錢請設計師畫圖，也不用自己熬夜算預算。
-          只要給我你的戶型圖或現場照片，3 個工作天內，我給你最完整的提案包。
+          只要加入 LINE 給我你的戶型圖或現場照片，3 個工作天內，我給你最完整的提案包。
         </p>
 
         <!-- 🟢 雙重提案說明 (平衡 B2C 與 B2B) -->
@@ -374,12 +374,12 @@ button{font:inherit;cursor:pointer;color:inherit}
         </p>
         <div class="offer-actions">
           <!-- 這裡保留一個次級按鈕，給已經滑到底部的人點擊 -->
-          <button class="btn-offer" type="button" onclick="goToGoogleForm('offer-bottom')">
-            🚀 立即免費申請雙重提案
+          <button class="btn-offer" type="button" onclick="goToLINE('offer-bottom')">
+            🚀 加入 LINE 立即免費申請
           </button>
         </div>
         <p class="offer-note">
-          點擊後將開啟新分頁填寫表單 · 名額每月限量 10 位
+          點擊後將開啟 LINE 與我對話 · 名額每月限量 10 位
         </p>
       </div>
     </div>
@@ -430,7 +430,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <strong id="stat-views">--</strong>
     </div>
     <div class="admin-stat-box">
-      <span>2. 表單按鈕點擊總數 (全網)</span>
+      <span>2. 按鈕點擊總數 (全網)</span>
       <strong id="stat-clicks">--</strong>
     </div>
   </div>
@@ -831,7 +831,8 @@ button{font:inherit;cursor:pointer;color:inherit}
    🟢 全網真實計數器 (串接 Abacus API) & FB Pixel 整合
    ============================================================ */
 
-const GOOGLE_FORM_URL = "https://forms.gle/mF9yUaa6wXXoGuaq8";
+// 你的 LINE 官方帳號連結
+const LINE_URL = "https://lin.ee/uiw0874y";
 
 // 使用 Abacus API 替代已失效的 CountAPI
 const ABACUS_NAMESPACE = "ai3d-proposal-2026";
@@ -867,7 +868,7 @@ async function updateGlobalViews() {
   }
 }
 
-// 2. 點擊表單按鈕總數追蹤
+// 2. 點擊按鈕總數追蹤
 async function trackFormClick(source) {
   if (typeof fbq !== 'undefined') {
     fbq('track', 'Lead', { content_name: source });
@@ -883,10 +884,10 @@ async function trackFormClick(source) {
   }
 }
 
-// 3. 跳轉 Google 表單
-function goToGoogleForm(source) {
+// 3. 跳轉 LINE
+function goToLINE(source) {
   trackFormClick(source);
-  window.open(GOOGLE_FORM_URL, '_blank');
+  window.open(LINE_URL, '_blank');
 }
 
 // 4. 移除歸零按鈕 (全網共享無法從前端歸零)
