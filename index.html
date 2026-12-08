@@ -324,12 +324,12 @@ button{font:inherit;cursor:pointer;color:inherit}
         我提供免費的「3D 空間圖」與「工程預算表」，讓你不再憑空想像，精準掌握每一分錢！
       </p>
       
-      <!-- 🟢 超大主 CTA 按鈕 (已改為跳轉 LINE) -->
+      <!-- 🟢 超大主 CTA 按鈕 (已清空多餘的 LINE 圖片) -->
       <div class="hero-actions">
         <button class="btn-huge-cta" type="button" onclick="goToLINE('hero-direct')">
           🚀 加入 LINE 領取 3D 圖 + 預算表
         </button>
-        <<a href="https://lin.ee/TTr76H4"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" border="0">↓ 或先看看我的作品案例</a>
+        <a href="#projects" style="color:var(--muted); font-size:0.95rem; text-decoration:underline; text-underline-offset:4px;">↓ 或先看看我的作品案例</a>
       </div>
 
       <div class="click-counter" style="margin-top:26px;">
@@ -510,10 +510,10 @@ button{font:inherit;cursor:pointer;color:inherit}
       title: "有案子想聊聊？",
       text: "無論建築設計、室內設計、AI空間設計，對有3D工程設計需求的統包商、系統櫃門市，以及準備裝潢的業主，都歡迎來信合作。",
       items: [
-        { label: "Line",  href: "https://lin.ee/7yoLeP9",  icon: "💼" },
+        { label: "加入 LINE 好友", href: "https://line.me/R/ti/p/@uiw0874y",  icon: "💬" },
         { label: "cagostone@gmail.com", href: "mailto:cagostone@gmail.com", icon: "✉️" },
-        { label: "臉書粉絲頁", href: "https://www.facebook.com/passonstone/", icon: "📷" },
-        { label: "YouTube",  href: "https://www.youtube.com/@newscago",       icon: "📄" }
+        { label: "臉書粉絲頁", href: "https://www.facebook.com/passonstone/", icon: "📘" },
+        { label: "YouTube 頻道",  href: "https://www.youtube.com/@newscago",       icon: "▶️" }
       ]
     }
   };
@@ -831,8 +831,8 @@ button{font:inherit;cursor:pointer;color:inherit}
    🟢 全網真實計數器 (串接 Abacus API) & FB Pixel 整合
    ============================================================ */
 
-// 你的 LINE 官方帳號連結 (改為長網址格式)
-const LINE_URL = "https://lin.ee/7aEwaLTZ";
+// 你的 LINE 官方帳號連結 (統一改為長網址格式，確保電腦手機都能通)
+const LINE_URL = "https://line.me/R/ti/p/@uiw0874y";
 
 // 使用 Abacus API 替代已失效的 CountAPI
 const ABACUS_NAMESPACE = "ai3d-proposal-2026";
