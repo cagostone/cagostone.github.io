@@ -915,7 +915,7 @@ function resetStats() {
 document.addEventListener('DOMContentLoaded', function () {
   updateGlobalViews();
   
-  // 額外抓取一次點擊總數顯示在站長看板 (這裡不觸發 +1，使用 GET)
+  // 額外抓取一次點擊總數顯示站長看板 (這裡不觸發 +1，使用 GET)
   fetch(API_GET_CLICKS)
     .then(res => res.json())
     .then(data => {
