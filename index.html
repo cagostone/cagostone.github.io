@@ -928,6 +928,14 @@ async function trackFormClick(source) {
 // 3. 跳轉 LINE
 function goToLINE(source) {
   trackFormClick(source);
+  
+  // 🟢 這裡加入 LINE Tag 自訂轉換事件 (AddFriend)
+  if (typeof _lt === 'function') {
+    _lt('send', 'cv', {
+      type: 'AddFriend'
+    }, ['7c51c207-3f43-4549-9230-71398be30364']);
+  }
+
   window.open(LINE_URL, '_blank');
 }
 
