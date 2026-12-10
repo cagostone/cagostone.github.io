@@ -443,7 +443,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">© <span id="year"></span> AI空間設計 · 歡迎需要3D工程設計的統包商,系統傢俱廚櫃門市,以及準備裝潢的屋主洽詢!</div>
+  <div class="wrap">
+    <!-- 為了通過 LINE 廣告主身分驗證，在此加入廣告主名稱 -->
+    <p style="font-weight: 600; color: var(--text); margin-bottom: 8px;">廣告主：石正志 (AI 3D 空間設計工作室)</p>
+    <p>© <span id="year"></span> AI空間設計 · 歡迎需要3D工程設計的統包商,系統傢俱廚櫃門市,以及準備裝潢的屋主洽詢!</p>
+  </div>
 </footer>
 
 <!-- 🟢 精簡版：站長專用數據看板 -->
@@ -948,7 +952,7 @@ function resetStats() {
 document.addEventListener('DOMContentLoaded', function () {
   updateGlobalViews();
   
-  // 額外抓取一次點擊總數顯示站長看板 (這裡不觸發 +1，使用 GET)
+  // 額外抓取一次點擊總數顯示在站長看板 (這裡不觸發 +1，使用 GET)
   fetch(API_GET_CLICKS)
     .then(res => res.json())
     .then(data => {
