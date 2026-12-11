@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 3D空間設計 | 改變，從想像出發</title>
+<meta name="description" content="只要拍下一張照片，說出你的夢想。無論是客廳、臥室、整棟舊屋，甚至是空地。 我用 AI 與專業設計，為你規劃可落地的未來美好。" />
+<meta name="facebook-domain-verification" content="cir4kq6pznlisten40uepo14ykr477" />
+
+<!-- Favicon (替換為簡約方塊) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232C2C2C'/%3E%3Ctext x='50' y='50' fill='%23F9F8F6' font-size='40' font-family='serif' font-weight='bold' text-anchor='middle' dominant-baseline='middle'%3EAI%3C/text%3E%3C/svg%3E">
+
+<!-- Facebook 像素基代碼 (保留) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1983105665990750'); 
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1983105665990750&ev=PageView&noscript=1"
+/></noscript>
+
+<!-- 引入 Google Fonts (襯線體與無襯線體) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================
+   老錢風 / 雜誌排版 CSS 變數
+   ========================================== */
+:root{
+  --bg: #F9F8F6;          /* 暖白背景 */
+  --surface: #FFFFFF;     /* 卡片純白 */
+  --text: #2C2C2C;        /* 深炭灰文字 */
+  --muted: #666666;       /* 次要文字 */
+  --accent: #8F2D2D;      /* 暗紅點綴 (按鈕或強調) */
+  --border: #E5E3DF;      /* 細線條 */
+  --radius: 4px;          /* 減小圓角，更顯俐落 */
+  --max: 1100px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; 
+  font-family: 'Noto Sans TC', "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg); 
+  color: var(--text); 
+  line-height: 1.8; 
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 600;
+}
+
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* 頂部導覽列 */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(249, 248, 246, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.logo-icon { background: var(--text); color: var(--bg); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.nav { display: flex; gap: 24px; }
+.nav a { font-size: 0.9rem; color: var(--muted); letter-spacing: 1px; transition: color 0.3s; }
+.nav a:hover { color: var(--text); }
+
+/* Hero 區塊 (主視覺) */
+.hero {
+  padding: 100px 0 80px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem; letter-spacing: 3px; color: var(--muted); margin-bottom: 20px;
+}
+.hero h1 {
+  margin: 0 0 24px; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.3; letter-spacing: 2px;
+}
+.hero p {
+  max-width: 600px; margin: 0 auto 40px; color: var(--muted); font-size: 1.05rem;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--text); color: var(--bg);
+  padding: 16px 40px; font-size: 1rem; letter-spacing: 1px;
+  border: 1px solid var(--text); transition: all 0.3s;
+}
+.btn-primary:hover {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+
+/* 流程區塊 (仿圖片排版) */
+.process-section {
+  padding: 80px 0; border-bottom: 1px solid var(--border);
+}
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-size: 2rem; margin: 0 0 10px; letter-spacing: 1px;}
+.section-title p { color: var(--muted); font-size: 0.95rem; }
+
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.process-item { text-align: left; }
+.process-num { font-size: 0.8rem; letter-spacing: 2px; color: var(--muted); display: block; margin-bottom: 12px; }
+.process-item h3 { font-size: 1.4rem; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.process-item p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; }
+
+/* 案例展示 (左圖右圖) */
+.showcase-section { padding: 80px 0; background: var(--surface); border-bottom: 1px solid var(--border); }
+.showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.showcase-img { position: relative; background: var(--bg); border: 1px solid var(--border); }
+.showcase-img img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; }
+.showcase-label {
+  position: absolute; bottom: 16px; left: 16px;
+  background: rgba(255,255,255,0.9); padding: 6px 16px; font-size: 0.8rem; letter-spacing: 1px;
+}
+
+/* 作品集區塊 (保留原結構，微調樣式) */
+.section { padding: 80px 0; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head h2 { font-size: 2rem; margin: 0; letter-spacing: 2px; }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-4px); }
+.thumb { aspect-ratio: 4/3; overflow: hidden; background: var(--bg); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.card:hover .thumb img { transform: scale(1.04); }
+.card-body { padding: 20px; border-top: 1px solid var(--border); }
+.card h3 { font-size: 1.1rem; margin: 0 0 8px; }
+.excerpt { color: var(--muted); font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; display: flex; gap: 8px;}
+.tag { border: 1px solid var(--border); padding: 2px 8px; border-radius: 2px; }
+
+/* 頁尾 */
+.site-footer { padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+/* 燈箱 (沿用原代碼邏輯，調整樣式) */
+.lightbox { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(249,248,246,0.95); backdrop-filter: blur(5px); overflow: auto; padding: 40px; }
+.lightbox.open { display: flex; align-items: center; justify-content: center; }
+.lb-close { position: fixed; top: 24px; right: 24px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+.lb-inner { max-width: 1000px; width: 100%; background: var(--surface); padding: 40px; border: 1px solid var(--border); }
+.lb-inner img { max-height: 80vh; margin: 0 auto; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 24px;}
+.project-shot img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--border); cursor: zoom-in;}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .showcase-grid { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .hero { padding: 60px 0; }
+  .lb-inner { padding: 20px; }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">
+      <div class="logo-icon">✦</div>
+      AI空間設計
+    </a>
+    <nav class="nav">
+      <a href="#concept">活動理念</a>
+      <a href="#projects">專案作品</a>
+      <a href="#videos">動態</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 全新 Hero 區塊 -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-eyebrow">CHANGE FROM IMAGINATION</span>
+      <h1>改變，從想像出發。</h1>
+      <p>
+        只要拍下一張照片，說出你的夢想。<br>
+        無論是客廳、臥室、整棟舊屋，甚至是空地。<br>
+        我用 AI 與專業設計，為你規劃可落地的未來美好。
+      </p>
+      <!-- 替換成你的 LINE 連結 -->
+      <button class="btn-primary" type="button" onclick="goToGoogleForm('hero-cta')">
+        上傳照片，開始規劃 →
+      </button>
+    </div>
+  </section>
+
+  <!-- 全新「專屬提案流程」區塊 (仿圖片排版) -->
+  <section class="process-section" id="concept">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>專屬客製化流程</h2>
+        <p>以現有結構為約束，先定調性，再生成空間。</p>
+      </div>
+      
+      <div class="process-grid">
+        <div class="process-item">
+          <span class="process-num">01 / IMAGINE</span>
+          <h3>提供現況與想像</h3>
+          <p>拍下你目前的空間照片，並告訴我你夢想中的風格（若附上喜愛的參考圖更佳）。</p>
+        </div>
+        <div class="process-item">
+          <span class="process-num">02 / DESIGN</span>
+          <h3>AI 概念與定位</h3>
+          <p>依據現場結構與你的喜好，進行風格定位與 AI 概念圖生成，看見未來的輪廓。</p>
+        </div>
+        <div class="process-item">
+          <span class="process-num">03 / REALIZE</span>
+          <h3>可落地的提案</h3>
+          <p>不只給你漂亮的圖，更提供材質建議與工程預算評估，確保設計能真實落地。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- 範例展示 (完整提案大圖) -->
+  <section class="showcase-section">
+    <div class="wrap">
+      <div class="section-title" style="text-align:left; border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom: 30px;">
+        <h2>從毛坯房，看見老錢新家</h2>
+        <p style="color: var(--muted); margin-top: 10px;">以現有結構為約束，先定調性，再生成空間。這是我為業主準備的「前導概念提案」標準範本。</p>
+      </div>
+      
+      <!-- 替換成你的完整大圖路徑 -->
+      <div class="showcase-full-img" style="border: 1px solid var(--border); background: #fff; padding: 10px; box-shadow: var(--shadow);">
+        <img src="images/showcase/showcase-full.png" alt="AI空間設計完整提案範本" style="width: 100%; height: auto; display: block; cursor: zoom-in;" onclick="openLightbox('images/showcase/showcase-full.png')">
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- 影片展示 (保留原結構) -->
+  <section class="section" id="videos" style="background: var(--surface);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>動態展示</h2>
+      </div>
+      <div class="grid" id="videos-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© <span id="year"></span> AI空間設計 · 改變，從想像出發</div>
+</footer>
+
+<!-- 燈箱結構 (保留) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lb-close" type="button" aria-label="關閉">✕</button>
+  <div class="lb-inner" id="lb-inner"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 內容資料 (保留原本設定) */
+  const DATA = {
+    projects: [
+      {
+        name: "青岩富遇東海商圈預售屋",
+        year: "2026",
+        tags: ["青岩富遇", "預售屋"],
+        desc: "青岩富遇東海商圈預售屋。",
+        images: [
+          { src: "images/projects/Pre-sale_house/work_01.png", caption: "全局透視圖" },
+          { src: "images/projects/Pre-sale_house/work_02.png", caption: "客廳透視圖" }
+        ]
+      },
+      {
+        name: "經典大平層室內設計",
+        year: "2026",
+        tags: ["室內設計", "大樓"],
+        desc: "經典大平層室內設計。",
+        images: [
+          { src: "images/projects/Classic_Interior/01_Classic_Interior.jpg", caption: "平面圖" },
+          { src: "images/projects/Classic_Interior/03_Classic_Interior.png", caption: "3D圖" }
+        ]
+      }
+    ],
+    videos: [
+      { title: "青嚴富遇預售屋", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_01.mp4", poster: "images/videos_01-cover.jpg" },
+      { title: "歐式小別墅自地自建", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_02.mp4", poster: "images/videos_02-cover.jpg" }
+    ]
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function placeholder(label, w, h) {
+    return "https://via.placeholder.com/" + w + "x" + h + "?text=" + encodeURIComponent(label);
+  }
+
+  /* 渲染作品 */
+  function renderProjects() {
+    const box = $("#projects-grid");
+    if (!box) return;
+    box.innerHTML = DATA.projects.map((p, i) => {
+      const cover = (p.images && p.images[0]) ? p.images[0].src : placeholder(p.name, 800, 600);
+      return `
+        <article class="card project-card" data-type="project" data-index="${i}" style="cursor:pointer;">
+          <div class="thumb"><img src="${esc(cover)}" alt="${esc(p.name)}"></div>
+          <div class="card-body">
+            <div class="meta">
+              <span>${esc(p.year)}</span>
+              ${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+            </div>
+            <h3>${esc(p.name)}</h3>
+            <p class="excerpt">${esc(p.desc)}</p>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  /* 渲染影片 */
+  function renderVideos() {
+    const box = $("#videos-grid");
+    if (!box) return;
+    box.innerHTML = DATA.videos.map((v, i) => `
+      <article class="card video-card" data-type="video" data-index="${i}" style="cursor:pointer;">
+        <div class="thumb" style="aspect-ratio:16/9; background:#000;">
+          <video src="${esc(v.src)}" poster="${esc(v.poster)}" preload="metadata" playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+        </div>
+        <div class="card-body"><h3>${esc(v.title)}</h3><p class="excerpt">${esc(v.desc)}</p></div>
+      </article>
+    `).join("");
+  }
+
+  /* 燈箱邏輯 (精簡版) */
+  const lb = $("#lightbox");
+  const lbInner = $("#lb-inner");
+  function closeLightbox() { lb.classList.remove("open"); lbInner.innerHTML = ""; document.body.style.overflow = ""; }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".lb-close")) closeLightbox();
+    
+    const card = e.target.closest("[data-type]");
+    if (!card) return;
+    const type = card.dataset.type;
+    const index = Number(card.dataset.index);
+    
+    if (type === "project") {
+      const p = DATA.projects[index];
+      const imgs = p.images.map(img => `<figure class="project-shot"><img src="${img.src}"><figcaption>${img.caption}</figcaption></figure>`).join("");
+      lbInner.innerHTML = `<h2>${p.name}</h2><div class="project-grid">${imgs}</div>`;
+      lb.classList.add("open"); document.body.style.overflow = "hidden";
+    } else if (type === "video") {
+      const v = DATA.videos[index];
+      lbInner.innerHTML = `<video src="${v.src}" controls autoplay style="width:100%; max-height:80vh; outline:none;"></video>`;
+      lb.classList.add("open"); document.body.style.overflow = "hidden";
+    }
+  });
+
+  /* 初始化 */
+  renderProjects();
+  renderVideos();
+  $("#year").textContent = new Date().getFullYear();
+})();
+
+/* ============================================
+   按鈕跳轉與 Pixel 追蹤 (請自行修改 LINE 連結)
+   ============================================ */
+const LINE_URL = "https://lin.ee/XFYK8ZJ"; // 👉 請將此處改為你的 LINE 官方帳號連結
+
+function goToGoogleForm(source) {
+  // 觸發 FB Pixel 事件
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Lead', { content_name: source });
+  }
+  // 跳轉至 LINE
+  window.open(LINE_URL, '_blank');
+}
+</script>
+</body>
+</html>
