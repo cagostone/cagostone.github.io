@@ -264,33 +264,50 @@ button { font: inherit; cursor: pointer; }
   "use strict";
 
   // 資料設定 (請確認你的圖片路徑是否正確)
-  const DATA = {
+   const DATA = {
     projects: [
       {
         name: "青岩富遇東海商圈預售屋",
         year: "2026",
-        tags: ["青岩富遇", "預售屋"],
+        tags: ["青岩富遇", "東海商圈", "預售屋"],
         desc: "青岩富遇東海商圈預售屋。",
         images: [
           { src: "images/projects/Pre-sale_house/work_01.png", caption: "全局透視圖" },
-          { src: "images/projects/Pre-sale_house/work_02.png", caption: "客廳透視圖" }
+          { src: "images/projects/Pre-sale_house/work_02.png", caption: "客廳透視圖" },
+          { src: "images/projects/Pre-sale_house/work_03.png", caption: "臥室透視圖" },
+          { src: "images/projects/Pre-sale_house/work_04.png", caption: "廚房透視圖" },
+          { src: "images/projects/Pre-sale_house/work_05.png", caption: "衛生間透視圖" },
+          { src: "images/projects/Pre-sale_house/work_06.png", caption: "青岩富遇建築外觀透視示意圖" }
         ]
       },
       {
         name: "經典大平層室內設計",
         year: "2026",
-        tags: ["室內設計", "大樓"],
+        tags: ["室內設計", "電梯大樓", "經典"],
         desc: "經典大平層室內設計。",
         images: [
-          { src: "images/projects/Classic_Interior/01_Classic_Interior.jpg", caption: "平面圖" },
-          { src: "images/projects/Classic_Interior/03_Classic_Interior.png", caption: "3D圖" }
+          { src: "images/projects/Classic_Interior/01_Classic_Interior.jpg", caption: "户型_平面圖" },
+          { src: "images/projects/Classic_Interior/02_Classic_Interior.png", caption: "户型_平面彩色圖" },
+          { src: "images/projects/Classic_Interior/03_Classic_Interior.png", caption: "户型_3D圖" },
+          { src: "images/projects/Classic_Interior/04_Classic_Interior.png", caption: "户型_展板" },
+          { src: "images/projects/Classic_Interior/05_Classic_Interior.png", caption: "户型_戶型診斷圖" },
+          { src: "images/projects/Classic_Interior/06_01_Classic_Interior.png", caption: "户型装修施工圖客廳" },
+          { src: "images/projects/Classic_Interior/06_02_Classic_Interior.png", caption: "户型装修施工圖客廳" },
+          { src: "images/projects/Classic_Interior/07_01_Classic_Interior.png", caption: "户型装修施工圖主臥" },
+          { src: "images/projects/Classic_Interior/07_02_Classic_Interior.png", caption: "户型装修施工圖主臥" },
+          { src: "images/projects/Classic_Interior/08_01_Classic_Interior.png", caption: "户型装修施工圖廚房" },
+          { src: "images/projects/Classic_Interior/08_02_Classic_Interior.png", caption: "户型装修施工圖廚房" },
+          { src: "images/projects/Classic_Interior/09_01_Classic_Interior.png", caption: "户型装修施工圖衛生間" },
+          { src: "images/projects/Classic_Interior/09_02_Classic_Interior.png", caption: "户型装修施工圖衛生間" },
+          { src: "images/projects/Classic_Interior/10_01_Classic_Interior.png", caption: "户型装修施工圖_平面全景圖" },
+          { src: "images/projects/Classic_Interior/10_02_Classic_Interior.png", caption: "户型装修施工圖_平面全景圖" }
         ]
       }
     ],
     videos: [
-      { title: "青嚴富遇預售屋", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_01.mp4", poster: "videos_01-cover.jpg" },
-      { title: "歐式小別墅自地自建", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_02.mp4", poster: "videos_02-cover.jpg" },
-      { title: "南投電梯地下車庫", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_03.mp4", poster: "videos_03-cover.jpg" }
+      { title: "青嚴富遇東海商圈預售屋2026年", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_01.mp4", poster: "videos_01-cover.jpg" },
+      { title: "歐式小別墅自地自建", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_02.mp4", poster: "videos_02-cover.jpg" },
+      { title: "南投電梯地下車庫自地自建", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_03.mp4", poster: "videos_03-cover.jpg" }
     ]
   };
 
