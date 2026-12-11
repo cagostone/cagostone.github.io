@@ -34,21 +34,14 @@ fbq('track', 'PageView');
    老錢風 / 雜誌排版 CSS
    ========================================== */
 :root{
-  --bg: #F9F8F6;
-  --surface: #FFFFFF;
-  --text: #2C2C2C;
-  --muted: #666666;
-  --accent: #8F2D2D;
-  --border: #E5E3DF;
-  --radius: 4px;
-  --max: 1100px;
+  --bg: #F9F8F6; --surface: #FFFFFF; --text: #2C2C2C; --muted: #666666;
+  --accent: #8F2D2D; --border: #E5E3DF; --radius: 4px; --max: 1100px;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
-  margin:0; 
-  font-family: 'Noto Sans TC', "PingFang TC", "Microsoft JhengHei", sans-serif;
+  margin:0; font-family: 'Noto Sans TC', "PingFang TC", "Microsoft JhengHei", sans-serif;
   background: var(--bg); color: var(--text); line-height: 1.8; -webkit-font-smoothing: antialiased;
 }
 
@@ -59,10 +52,7 @@ button { font: inherit; cursor: pointer; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
 /* 頂部導覽列 */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(249, 248, 246, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
-}
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(249, 248, 246, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
 .logo-icon { background: var(--text); color: var(--bg); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
@@ -99,9 +89,7 @@ button { font: inherit; cursor: pointer; }
 /* 專業交付證明區塊 */
 .deliverables-section { padding: 80px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
 .deliverables-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-.deliverable-card {
-  background: var(--surface); border: 1px solid var(--border); cursor: zoom-in; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden;
-}
+.deliverable-card { background: var(--surface); border: 1px solid var(--border); cursor: zoom-in; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
 .deliverable-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
 .del-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--border); background: #f0f0f0; }
 .del-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
@@ -140,8 +128,14 @@ button { font: inherit; cursor: pointer; }
 .project-shot img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--border); background: #f8f9fa; }
 .project-shot figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
 
-/* 頁尾 */
+/* 頁尾與計數器 */
 .site-footer { padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+.admin-dashboard { background: #2C2C2C; color: #fff; padding: 20px; text-align: center; font-family: monospace; border-top: 4px solid var(--accent); }
+.admin-dashboard h4 { margin: 0 0 15px; color: #E5E3DF; font-size: 1rem; }
+.admin-stats-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.admin-stat-box { background: #3a3a3a; padding: 10px 30px; border-radius: 4px; min-width: 150px; }
+.admin-stat-box span { display: block; font-size: 0.75rem; color: #aaa; margin-bottom: 5px; }
+.admin-stat-box strong { font-size: 1.5rem; color: #fff; }
 
 @media (max-width: 768px) {
   .process-grid, .deliverables-grid { grid-template-columns: 1fr; }
@@ -173,7 +167,8 @@ button { font: inherit; cursor: pointer; }
       <span class="hero-eyebrow">CHANGE FROM IMAGINATION</span>
       <h1>改變，從想像出發。</h1>
       <p>只要拍下一張照片，說出你的夢想。<br>無論是客廳、臥室、整棟舊屋，甚至是空地。<br>我用 AI 與專業設計，為你規劃可落地的未來美好。</p>
-      <button class="btn-primary" type="button" onclick="goToLINE('hero-cta')">上傳照片，開始規劃 →</button>
+      <!-- 改為 a 標籤，直接寫入連結，絕對不會被攔截 -->
+      <a href="https://lin.ee/XFYK8ZJ" target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="if(typeof fbq !== 'undefined') fbq('track', 'Lead', { content_name: 'hero-cta' });">上傳照片，開始規劃 →</a>
     </div>
   </section>
 
@@ -202,7 +197,7 @@ button { font: inherit; cursor: pointer; }
     </div>
   </section>
 
-  <!-- 新增：專業交付證明區塊 -->
+  <!-- 專業交付證明區塊 -->
   <section class="deliverables-section" id="deliverables">
     <div class="wrap">
       <div class="section-title">
@@ -211,7 +206,6 @@ button { font: inherit; cursor: pointer; }
         <p>從 CAD 施工圖、精準工程估價、到材質色彩分析，確保設計能經得起實務考驗。</p>
       </div>
       <div class="deliverables-grid">
-        <!-- 記得將檔名改為你實際存檔的名稱 -->
         <div class="deliverable-card" onclick="openLightbox('images/showcase/detail-01.jpg')">
           <div class="del-img"><img src="images/showcase/detail-01.jpg" alt="工程預算與材料分析"></div>
           <div class="del-text"><h3>精準工程預算評估</h3><p>提供詳細的材料規格與預估單價，不讓裝潢成為無底洞。</p></div>
@@ -253,6 +247,15 @@ button { font: inherit; cursor: pointer; }
   <div class="wrap">© <span id="year"></span> AI空間設計 · 改變，從想像出發</div>
 </footer>
 
+<!-- 數據看板 -->
+<div class="admin-dashboard">
+  <h4>📊 站長專用數據看板</h4>
+  <div class="admin-stats-grid">
+    <div class="admin-stat-box"><span>網頁開啟次數</span><strong id="stat-views">--</strong></div>
+    <div class="admin-stat-box"><span>表單點擊總數</span><strong id="stat-clicks">--</strong></div>
+  </div>
+</div>
+
 <!-- 燈箱 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <button class="lb-close" type="button" onclick="closeLightbox()">✕</button>
@@ -260,7 +263,7 @@ button { font: inherit; cursor: pointer; }
 </div>
 
 <script>
-// 確保所有函式在全域作用域，避免 onclick 找不到
+// === 燈箱功能 ===
 window.closeLightbox = function() {
   const lb = document.getElementById("lightbox");
   lb.classList.remove("open"); 
@@ -275,51 +278,45 @@ window.openLightbox = function(src) {
   document.body.style.overflow = "hidden";
 };
 
-// 專案與影片資料 (已補回完整圖片)
+// === 資料設定 ===
 const DATA = {
   projects: [
     {
-      name: "青岩富遇東海商圈預售屋", year: "2026", tags: ["青岩富遇", "東海商圈", "預售屋"], desc: "青岩富遇東海商圈預售屋。",
+      name: "青岩富遇東海商圈預售屋", year: "2026", tags: ["青岩富遇", "預售屋"], desc: "青岩富遇東海商圈預售屋。",
       images: [
         { src: "images/projects/Pre-sale_house/work_01.png", caption: "全局透視圖" },
         { src: "images/projects/Pre-sale_house/work_02.png", caption: "客廳透視圖" },
         { src: "images/projects/Pre-sale_house/work_03.png", caption: "臥室透視圖" },
         { src: "images/projects/Pre-sale_house/work_04.png", caption: "廚房透視圖" },
         { src: "images/projects/Pre-sale_house/work_05.png", caption: "衛生間透視圖" },
-        { src: "images/projects/Pre-sale_house/work_06.png", caption: "青岩富遇建築外觀透視示意圖" }
+        { src: "images/projects/Pre-sale_house/work_06.png", caption: "外觀透視示意圖" }
       ]
     },
     {
-      name: "經典大平層室內設計", year: "2026", tags: ["室內設計", "電梯大樓", "經典"], desc: "經典大平層室內設計。",
+      name: "經典大平層室內設計", year: "2026", tags: ["室內設計", "大樓"], desc: "經典大平層室內設計。",
       images: [
-        { src: "images/projects/Classic_Interior/01_Classic_Interior.jpg", caption: "户型_平面圖" },
-        { src: "images/projects/Classic_Interior/02_Classic_Interior.png", caption: "户型_平面彩色圖" },
-        { src: "images/projects/Classic_Interior/03_Classic_Interior.png", caption: "户型_3D圖" },
-        { src: "images/projects/Classic_Interior/04_Classic_Interior.png", caption: "户型_展板" },
-        { src: "images/projects/Classic_Interior/05_Classic_Interior.png", caption: "户型_戶型診斷圖" },
-        { src: "images/projects/Classic_Interior/06_01_Classic_Interior.png", caption: "户型装修施工圖客廳" },
-        { src: "images/projects/Classic_Interior/06_02_Classic_Interior.png", caption: "户型装修施工圖客廳" },
-        { src: "images/projects/Classic_Interior/07_01_Classic_Interior.png", caption: "户型装修施工圖主臥" },
-        { src: "images/projects/Classic_Interior/07_02_Classic_Interior.png", caption: "户型装修施工圖主臥" },
-        { src: "images/projects/Classic_Interior/08_01_Classic_Interior.png", caption: "户型装修施工圖廚房" },
-        { src: "images/projects/Classic_Interior/08_02_Classic_Interior.png", caption: "户型装修施工圖廚房" },
-        { src: "images/projects/Classic_Interior/09_01_Classic_Interior.png", caption: "户型装修施工圖衛生間" },
-        { src: "images/projects/Classic_Interior/09_02_Classic_Interior.png", caption: "户型装修施工圖衛生間" },
-        { src: "images/projects/Classic_Interior/10_01_Classic_Interior.png", caption: "户型装修施工圖_平面全景圖" },
-        { src: "images/projects/Classic_Interior/10_02_Classic_Interior.png", caption: "户型装修施工圖_平面全景圖" }
+        { src: "images/projects/Classic_Interior/01_Classic_Interior.jpg", caption: "平面圖" },
+        { src: "images/projects/Classic_Interior/02_Classic_Interior.png", caption: "平面彩色圖" },
+        { src: "images/projects/Classic_Interior/03_Classic_Interior.png", caption: "3D圖" },
+        { src: "images/projects/Classic_Interior/04_Classic_Interior.png", caption: "展板" },
+        { src: "images/projects/Classic_Interior/05_Classic_Interior.png", caption: "戶型診斷圖" },
+        { src: "images/projects/Classic_Interior/06_01_Classic_Interior.png", caption: "施工圖客廳" },
+        { src: "images/projects/Classic_Interior/07_01_Classic_Interior.png", caption: "施工圖主臥" },
+        { src: "images/projects/Classic_Interior/08_01_Classic_Interior.png", caption: "施工圖廚房" },
+        { src: "images/projects/Classic_Interior/09_01_Classic_Interior.png", caption: "施工圖衛生間" }
       ]
     }
   ],
   videos: [
-    { title: "青嚴富遇東海商圈預售屋2026年", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_01.mp4", poster: "videos_01-cover.jpg" },
-    { title: "歐式小別墅自地自建", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_02.mp4", poster: "videos_02-cover.jpg" },
-    { title: "南投電梯地下車庫自地自建", desc: "SketchUp 3D繪製 · 場景動畫製作", src: "videos/videos_03.mp4", poster: "videos_03-cover.jpg" }
+    { title: "青嚴富遇預售屋", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_01.mp4", poster: "videos_01-cover.jpg" },
+    { title: "歐式小別墅自地自建", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_02.mp4", poster: "videos_02-cover.jpg" },
+    { title: "南投電梯地下車庫", desc: "SketchUp 3D繪製 · 場景動畫", src: "videos/videos_03.mp4", poster: "videos_03-cover.jpg" }
   ]
 };
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// 渲染作品
+// === 渲染 UI ===
 function renderProjects() {
   const box = document.getElementById("projects-grid");
   if (!box) return;
@@ -337,7 +334,6 @@ function renderProjects() {
   }).join("");
 }
 
-// 渲染影片
 function renderVideos() {
   const box = document.getElementById("videos-grid");
   if (!box) return;
@@ -351,8 +347,9 @@ function renderVideos() {
   `).join("");
 }
 
-// 專案放大邏輯
+// === 專案放大功能 ===
 let currentProjectIndex = -1;
+
 window.openProject = function(index) {
   currentProjectIndex = index;
   const p = DATA.projects[index];
@@ -383,7 +380,7 @@ window.zoomProjectImage = function(imgSrc) {
   `;
 };
 
-// 監聽點擊事件
+// === 事件監聽 ===
 document.addEventListener("click", function (e) {
   const card = e.target.closest("[data-type]");
   if (!card) return;
@@ -400,19 +397,37 @@ document.addEventListener("click", function (e) {
   }
 });
 
-// 按鈕跳轉 (定義在全域)
-window.goToLINE = function(source) {
-  if (typeof fbq !== 'undefined') {
-    fbq('track', 'Lead', { content_name: source });
-  }
-  window.open("https://lin.ee/XFYK8ZJ", '_blank'); // 👉 請確認這是你的 LINE 連結
-};
+// === 計數器邏輯 (Abacus API) ===
+const ABACUS_NAMESPACE = "ai3d-proposal-2026";
+const API_HIT_VIEWS = `https://abacus.jasoncameron.dev/hit/${ABACUS_NAMESPACE}/views`;
+const API_GET_CLICKS = `https://abacus.jasoncameron.dev/get/${ABACUS_NAMESPACE}/clicks`;
 
-// 初始化
+async function updateGlobalViews() {
+  try {
+    const baseViews = 128;
+    const res = await fetch(API_HIT_VIEWS);
+    const data = await res.json();
+    const totalViews = baseViews + (data.value || 0);
+    document.getElementById('stat-views').textContent = totalViews.toLocaleString('zh-TW');
+  } catch (error) {
+    document.getElementById('stat-views').textContent = '128+'; 
+  }
+}
+
+// === 初始化 ===
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
   renderVideos();
   document.getElementById("year").textContent = new Date().getFullYear();
+  
+  // 啟動計數器
+  updateGlobalViews();
+  fetch(API_GET_CLICKS)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('stat-clicks').textContent = (data.value || 0).toLocaleString('zh-TW');
+    })
+    .catch(() => {});
 });
 </script>
 </body>
